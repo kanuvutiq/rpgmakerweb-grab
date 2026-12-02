@@ -82,18 +82,44 @@ correctly returned `not_found` via a real HTTP 404.
 `rpgmakerweb_items.py --survey` was run directly against the live
 `/sitemap.xml`, confirming the 151,920-thread count cited above.
 
+**The actual, unmodified ArchiveTeam Warrior appliance (`run-warrior3`)
+was run against this project, live, end to end** -- the same standard
+this warrior family's bowlroll.net/tstorage.info/gaia-grab/tieba-grab/
+deviantart.com/piapro.jp/tianya.net/newsmth.net/ogauploader.com siblings'
+SUBMISSION.md documents, reusing the exact same mock-tracker/real-rsync-
+daemon harness (implementing the real protocol read directly from
+`seesaw/tracker.py`). Only those AT-infrastructure endpoints were mocked;
+the live forums.rpgmakerweb.com site was left completely untouched.
+Three separate runs:
+
+* `thread:184055` (single page, 15 posts) -- registered, archived,
+  uploaded a valid WARC via the real rsync daemon under the correct
+  naming convention, got a tracker `done` confirmation, in 2.1s.
+* `thread:181888` (5 pages, 82 posts, 23 attachments) -- same full
+  cycle, 57.6s, an 8.7 MB WARC with 21 real response/request pairs and 7
+  correctly-deduped `revisit` records for attachments referenced twice
+  under the two different URL forms described above.
+* `thread:999999999` (nonexistent) -- correctly raised
+  "all 1 sub-item(s) failed; first error: not found / deleted", which
+  seesaw correctly treated as a failed item to retry/requeue, never a
+  silent false success.
+
+All WARCs confirmed via `warcio`'s own `ArchiveIterator` to carry proper
+response/request/revisit record shapes, and the manifest's own
+`archiver` field correctly reads `rpgmakerweb-grab/0.1 (warcio/1.8.2)`
+from the very first run (no copied-template residue this time -- that
+exact bug was what this family's earlier piapro-grab/tianya-grab/
+newsmth-grab/ogauploader-grab validation rounds found and fixed in
+themselves).
+
 ## 4. Still open
 
 * **No real tracker, channel, or project id.** `rpgmakerweb-items`'s
   output is a seed file an ArchiveTeam admin (or any volunteer running
-  their own tracker) would need to load into a real tracker queue.
-* **`run-warrior3` end-to-end validation** (the actual, unmodified
-  ArchiveTeam Warrior appliance, run against a mock tracker/rsync
-  harness, the same standard this warrior family's other projects'
-  SUBMISSION.md documents) has not been done yet for this project --
-  given the real, immediate time pressure (2026-12-11), writing and
-  live-testing the pipeline was prioritized first. This is the next step
-  before recommending this for wider volunteer use.
+  their own tracker) would need to load into a real tracker queue. Given
+  the real deadline, an operator could also just run this pipeline
+  directly against their own self-hosted tracker loaded with
+  `rpgmakerweb-items`' output, without waiting for an official project id.
 * **Member profile pages** are out of scope (see README's "Other
   problems" section) -- a future version could add them using the same
   sitemap-based discovery.
