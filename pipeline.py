@@ -76,7 +76,7 @@ VERSION = "20261202.01"
 USER_AGENT = rmwcore.UA
 OPERATOR = "Archive Team"
 TRACKER_ID = "rpgmakerweb"
-TRACKER_HOST = "legacy-api.arpa.li"
+TRACKER_HOST = "v1.api.tracker.archiveteam.org"
 MULTI_ITEM_SIZE = 20
 
 DELAY = float(os.environ.get("RMW_DELAY", "1.0"))
