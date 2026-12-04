@@ -67,7 +67,7 @@ BASE = "https://forums.rpgmakerweb.com"
 _INTERNAL_DOMAINS = ("rpgmakerweb.com",)
 _OUTLINK_RE = re.compile(r'https?://[^\s<>"\')\]]+')
 UA = ("Mozilla/5.0 (compatible; rpgmakerweb-grab/1.0; "
-     "+https://github.com/kanuvutiq/rpgmakerweb-grab)")
+     "+https://github.com/snavorious/rpgmakerweb-grab)")
 
 NOT_FOUND_TITLE_RE = re.compile(r"<title>Oops! We ran into some problems\.")
 MESSAGE_OPEN_RE = re.compile(
